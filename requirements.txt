@@ -1,0 +1,6 @@
+Flask
+playwright
+SQLAlchemy
+python-dotenv
+pytesseract
+Pillow

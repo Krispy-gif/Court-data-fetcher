@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+</head>
+<body>
+    <h1>Case Search Results</h1>
+
+    {% if data.message %}
+        <p>{{ data.message }}</p>
+    {% else %}
+        <h2>Case Details</h2>
+        <p><strong>Serial Number:</strong> {{ data.serial_number }}</p>
+        <p><strong>Case Info:</strong> {{ data.case_info }}</p>
+        <p><strong>Petitioner vs Respondent:</strong> {{ data.petitioner_respondent }}</p>
+    {% endif %}
+
+    <br><br>
+    <a href="{{ url_for('main.index') }}">Back to Search</a>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Case Status Scraper</title>
+</head>
+<body>
+    <h1>Scrape Case Status</h1>
+
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <ul class="flashes">
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+
+    <form method="post" action="{{ url_for('main.search_case') }}">
+        
+        <label for="court_complex">Court Complex:</label>
+        <select name="court_complex" id="court_complex">
+            <option value="1">District Court Chandigarh</option>
+        </select>
+        <br><br>
+
+        <label for="case_type">Case Type:</label>
+        <select name="case_type" id="case_type">
+            <option value="BA">BA</option>
+            <option value="CC">CC</option>
+            <option value="MNT">MNT</option>
+            <option value="PO">PO</option>
+        </select>
+        <br><br>
+
+        <label for="case_number">Case Number:</label>
+        <input type="text" name="case_number" id="case_number" required>
+        <br><br>
+
+        <label for="filing_year">Filing Year:</label>
+        <input type="text" name="filing_year" id="filing_year" required>
+        <br><br>
+
+        <input type="submit" value="Search">
+    </form>
+</body>
+</html>
